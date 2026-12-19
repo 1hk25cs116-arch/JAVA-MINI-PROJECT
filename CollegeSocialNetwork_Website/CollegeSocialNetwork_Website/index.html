@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusConnect | College Social Network</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>Campus<span class="brand-accent">Connect</span><small>STUDENTS · ALUMNI · OPPORTUNITIES</small></span></a>
+    <nav id="mainNav" class="nav hidden">
+      <button class="nav-link active" data-page="feed">Home</button>
+      <button class="nav-link" data-page="directory">Directory</button>
+      <button class="nav-link" data-page="connections">Connections <span id="requestCount" class="count">0</span></button>
+    </nav>
+    <div class="top-actions">
+      <span id="userBadge" class="user-badge hidden"></span>
+      <button id="logoutBtn" class="btn btn-outline hidden">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="hero">
+        <div class="eyebrow"><span class="pulse"></span> YOUR CAMPUS, CONNECTED</div>
+        <h1>One campus.<br><span>Many connections.</span></h1>
+        <p>Build meaningful connections with students and alumni, share updates, and stay part of your college community.</p>
+        <div class="hero-points">
+          <div><span class="point-icon">↗</span><span><b>Grow your network</b><small>Connect with peers and alumni</small></span></div>
+          <div><span class="point-icon">✦</span><span><b>Share your journey</b><small>Post news, ideas and achievements</small></span></div>
+          <div><span class="point-icon">◎</span><span><b>Stay connected</b><small>Discover people across batches</small></span></div>
+        </div>
+      </div>
+      <div class="auth-card">
+        <div class="tabs"><button class="tab active" data-auth="login">Log in</button><button class="tab" data-auth="register">Create account</button></div>
+        <form id="loginForm" class="auth-form">
+          <h2>Welcome back</h2><p class="muted">Log in to your campus community.</p>
+          <label>Email address<input id="loginEmail" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="loginPassword" type="password" placeholder="Enter your password" required></label>
+          <button class="btn btn-primary full" type="submit">Log in <span>→</span></button>
+          <p class="form-note">Demo tip: create an account first, or use the demo accounts below.</p>
+          <div class="demo-row"><button type="button" class="demo-fill" data-demo="student">Fill student demo</button><button type="button" class="demo-fill" data-demo="alumni">Fill alumni demo</button></div>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Join the community</h2><p class="muted">Create your student or alumni profile.</p>
+          <label>Full name<input id="regName" type="text" placeholder="Your name" required></label>
+          <label>Email address<input id="regEmail" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input id="regPassword" type="password" minlength="4" placeholder="At least 4 characters" required></label>
+          <div class="two-col">
+            <label>I'm a<select id="regRole"><option>Student</option><option>Alumni</option></select></label>
+            <label>Department<input id="regDept" type="text" placeholder="e.g. CSE" required></label>
+          </div>
+          <label>Batch / Graduation year<input id="regBatch" type="text" placeholder="e.g. 2025" required></label>
+          <button class="btn btn-primary full" type="submit">Create account <span>→</span></button>
+        </form>
+        <p id="authMessage" class="message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="app-layout hidden">
+      <aside class="sidebar">
+        <div class="profile-mini"><div id="profileAvatar" class="avatar large">U</div><div><b id="profileName">User</b><small id="profileMeta">Student · CSE</small></div></div>
+        <div class="side-label">MENU</div>
+        <button class="side-link selected" data-page="feed"><span>⌂</span> News feed</button>
+        <button class="side-link" data-page="directory"><span>♙</span> People directory</button>
+        <button class="side-link" data-page="connections"><span>♡</span> My connections</button>
+        <div class="side-tip"><span>✦</span><b>Make your next connection count.</b><p>Reach out, share what you're learning, and keep your college network active.</p></div>
+      </aside>
+
+      <section class="content">
+        <section id="feedPage" class="page">
+          <div class="page-heading"><div><div class="eyebrow">YOUR COMMUNITY</div><h1>Campus feed</h1><p class="muted">What's happening around your college?</p></div><div class="date-chip">✦ Community space</div></div>
+          <div class="composer card">
+            <div class="composer-top"><div id="composerAvatar" class="avatar">U</div><textarea id="postText" rows="3" placeholder="Share an update, achievement or opportunity..."></textarea></div>
+            <div class="composer-bottom"><span class="muted small">Be kind. Keep it helpful.</span><button id="publishBtn" class="btn btn-primary">Publish post ↗</button></div>
+          </div>
+          <div id="feedList" class="feed-list"></div>
+        </section>
+
+        <section id="directoryPage" class="page hidden">
+          <div class="page-heading"><div><div class="eyebrow">FIND YOUR PEOPLE</div><h1>People directory</h1><p class="muted">Discover students and alumni in your community.</p></div></div>
+          <div class="searchbar card"><span>⌕</span><input id="directorySearch" type="search" placeholder="Search by name, department, role or batch..."></div>
+          <div id="directoryList" class="people-grid"></div>
+        </section>
+
+        <section id="connectionsPage" class="page hidden">
+          <div class="page-heading"><div><div class="eyebrow">YOUR NETWORK</div><h1>Connections</h1><p class="muted">Manage requests and see the people you're connected with.</p></div></div>
+          <div class="section-title"><h2>Pending requests</h2><span id="pendingLabel" class="muted small">0 requests</span></div>
+          <div id="requestsList" class="people-grid"></div>
+          <div class="section-title spaced"><h2>My connections</h2><span id="connectionsLabel" class="muted small">0 people</span></div>
+          <div id="connectionsList" class="people-grid"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <footer>CampusConnect · College Social Network & Alumni Connection System <span>Student project demo</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
